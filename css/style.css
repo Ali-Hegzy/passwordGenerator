@@ -1,0 +1,144 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+input{
+    outline: none;
+}
+nav{
+    text-align: center;
+    padding: 1rem 0;
+    background-color: #3E5F44;
+    color: #E8FFD7;
+    font-size: 1.5rem;
+}
+.main{
+    background-color: #5E936C;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 0;
+    flex-basis: 100%;
+}
+.main form{
+    background-color: #93DA97;
+    width: 50%;
+    border-radius: 10px;
+}
+.main form hr{
+    margin: 0.5rem 0;
+    border: none;
+    height: 2px;
+    background-color: #E8FFD7;
+}
+.main form .result{
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    background-color: #E8FFD7;
+    padding: 2rem;
+    overflow-wrap: anywhere;
+}
+.main form .length{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.main form .length input{
+    border: none;
+    padding: 1rem;
+    width: 80%;
+    font-size: 1.25rem;
+}
+.main form .length input::placeholder{
+    font-size: 1.25rem;
+}
+.main form .choice{
+    padding: 1.5rem 3.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+@media screen and (max-width:991px) {
+    .main form .choice{
+        flex-direction: column;
+    }
+    .main form .length input::placeholder,
+    .main form .length input{
+        font-size: 1rem;
+    }
+}
+.main form .submit{
+    text-align: center;
+    padding-bottom: 1.5rem;
+}
+.main form .submit input{
+    border: none;
+    background-color: #3E5F44;
+    color: #E8FFD7;
+    font-size: 1.5rem;
+    padding: .5rem 1rem;
+    border-radius: 15px;
+    cursor: pointer;
+}
+.main form .submit input:hover{
+    background-color: #2a412e;
+}
+.main form .submit input:focus{
+    box-shadow: inset 0px 0px 10px 0 black;
+}
+
+
+.negative{
+    animation-name: negative;
+    animation-duration: 0.3s;
+}
+
+@keyframes negative {
+    0%{
+        transform: translateX(0);
+    }
+    25%{
+        transform: translateX(0.5rem);
+    }
+    50%{
+        transform: translateX(0);
+    }
+    75%{
+        transform: translateX(-0.5rem);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+
+.alert{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50% ,-50%);
+    background-color: #E8FFD7;
+    border: 2px solid red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40%;
+    padding: 4rem 1rem;
+    z-index: 100;
+    text-transform: uppercase;
+    border-radius: 10px;
+    text-align: center;
+}
+.alert .close{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: red;
+    cursor: pointer;
+}
